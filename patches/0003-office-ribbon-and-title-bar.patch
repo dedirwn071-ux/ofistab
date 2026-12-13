@@ -1,0 +1,64 @@
+diff --git a/browser/Makefile.am b/browser/Makefile.am
+index 860352062..778eac0aa 100644
+--- a/browser/Makefile.am
++++ b/browser/Makefile.am
+@@ -339,6 +339,7 @@ COOL_CSS =\
+ 	$(srcdir)/css/btns.css \
+ 	$(srcdir)/css/notebookbar.css \
+ 	$(srcdir)/css/backstage.css \
++	$(srcdir)/css/ofistab.css \
+ 	$(srcdir)/css/jssidebar.css \
+ 	$(srcdir)/css/forced-colors.css \
+ 	$(srcdir)/css/aichat-sidebar.css \
+@@ -898,6 +899,7 @@ COOL_JS_LST =\
+ 	src/control/Control.NotebookbarImpress.js \
+ 	src/control/Control.NotebookbarDraw.js \
+ 	src/control/Control.NotebookbarBuilder.js \
++	src/control/OfisTab.TitleBar.js \
+ 	$(icons_js) \
+ 	src/control/backstage/Types.ts \
+ 	src/control/backstage/CloudProviderList.ts \
+diff --git a/browser/src/control/Control.Notebookbar.js b/browser/src/control/Control.Notebookbar.js
+index 265d20a0a..e7ebd24ff 100644
+--- a/browser/src/control/Control.Notebookbar.js
++++ b/browser/src/control/Control.Notebookbar.js
+@@ -332,6 +332,9 @@ window.L.Control.Notebookbar = window.L.Control.extend({
+ 			if (!t) return false;
+ 			if (t.name === 'Extensions' && hideExtensionsTab)
+ 				return false;
++			// OfisTab: desktop Office has no Format tab, and Help links go online.
++			if (t.name === 'Format' || t.name === 'Help')
++				return false;
+ 			return true;
+ 		});
+ 	},
+diff --git a/browser/src/control/Control.NotebookbarBuilder.js b/browser/src/control/Control.NotebookbarBuilder.js
+index 425751512..ebd0b77af 100644
+--- a/browser/src/control/Control.NotebookbarBuilder.js
++++ b/browser/src/control/Control.NotebookbarBuilder.js
+@@ -270,7 +270,7 @@ window.L.Control.NotebookbarBuilder = window.L.Control.JSDialogBuilder.extend({
+ 
+ 
+ 		var isFileTab = tabIds[t] === 'File-tab-label' || tabIds[t] === 'File';
+-		var isFileTabForCoda = isFileTab && window.mode.isCODesktop();
++		var isFileTabForCoda = isFileTab && (window.mode.isCODesktop() || window.ThisIsTheAndroidApp);
+ 		if (!isFileTabForCoda) {
+ 			if ($(tabs[t]).hasClass('selected'))
+ 				tabs[t].setAttribute('data-cooltip', tooltipExpanded);
+diff --git a/browser/src/control/Control.UIManager.ts b/browser/src/control/Control.UIManager.ts
+index 8a0c2dee7..022bc62be 100644
+--- a/browser/src/control/Control.UIManager.ts
++++ b/browser/src/control/Control.UIManager.ts
+@@ -948,9 +948,11 @@ class UIManager extends window.L.Control {
+ 		} else {
+ 			this.createNotebookbarControl(docType, enableNotebookbar);
+ 			// makeSpaceForNotebookbar call in onUpdatePermission
++			(window as any).OfisTab?.addTitleBar(this.map);
+ 		}
+ 
+-		if (window.mode.isCODesktop()) {
++		// OfisTab: Android has the File page as well
++		if (window.mode.isCODesktop() || window.ThisIsTheAndroidApp) {
+ 			if (!this.map.backstageView) {
+ 				this.map.backstageView = new window.L.Control.BackstageView(this.map);
+ 				console.log('UIManager: BackstageView created and attached to map');

@@ -1,0 +1,82 @@
+/* OfisTab: Office desktop look on top of the Collabora ribbon. SPDX-License-Identifier: MPL-2.0 */
+
+[data-doctype='text'] { --doc-type: 42, 92, 170; }
+[data-doctype='spreadsheet'] { --doc-type: 30, 113, 69; }
+[data-doctype='presentation'] { --doc-type: 196, 71, 43; }
+
+#ofistab-titlebar {
+	display: flex;
+	align-items: center;
+	flex: 0 0 36px;
+	height: 36px;
+	padding: 0 8px;
+	background: rgb(var(--doc-type));
+	color: #fff;
+	font-family: var(--cool-font);
+	font-size: 13px;
+	z-index: 1000;
+}
+.ofistab-titlebar-side { display: flex; flex: 0 0 180px; gap: 2px; }
+.ofistab-titlebar-end { justify-content: flex-end; }
+.ofistab-titlebar-title {
+	flex: 1;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#ofistab-filename { font-weight: 600; }
+#ofistab-savestate { opacity: 0.85; }
+#ofistab-titlebar button.ofistab-qat {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	box-shadow: none;
+	color: #fff;
+	cursor: pointer;
+}
+#ofistab-titlebar button.ofistab-qat:hover,
+#ofistab-titlebar button.ofistab-qat:focus-visible { background: rgba(255, 255, 255, 0.18); }
+.ofistab-qat svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* File is a filled button, as in Office */
+button.ui-tab.notebookbar#File-tab-label {
+	background: rgb(var(--doc-type));
+	color: #fff !important;
+	border-radius: 4px;
+	font-weight: 600;
+	margin-inline: 8px 4px;
+	box-shadow: none;
+}
+
+/* File page */
+.backstage-header { height: 36px; }
+.backstage-header-title::before { display: none; }
+.backstage-sidebar {
+	background: #223246;
+	--color-main-text: #fff;
+	--icon-primary-color: #dce3ec;
+	--icon-secondary-color: #dce3ec;
+}
+.backstage-sidebar-item,
+.backstage-sidebar-back { color: #fff; }
+.backstage-sidebar-item:hover,
+.backstage-sidebar-item.active,
+.backstage-sidebar-back:hover { background: #3a4d66; color: #fff; }
+.backstage-sidebar-back-icon { filter: brightness(0) invert(1); }

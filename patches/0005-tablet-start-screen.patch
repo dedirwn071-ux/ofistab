@@ -1,0 +1,50 @@
+diff --git a/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java b/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java
+index 91fbd1e8e..4a8436895 100644
+--- a/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java
++++ b/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java
+@@ -389,6 +389,7 @@ public class LibreOfficeUIActivity extends AppCompatActivity implements Settings
+         }
+ 
+         setupFloatingActionButton();
++        setupOfisTabHome();
+ 
+         recentRecyclerView = findViewById(R.id.list_recent);
+         noRecentItemsTextView = findViewById(R.id.no_recent_items_msg);
+@@ -411,6 +412,28 @@ public class LibreOfficeUIActivity extends AppCompatActivity implements Settings
+         setupNavigationDrawer();
+     }
+ 
++    /** OfisTab: wire the sidebar and New cards of the tablet start screen (layout-sw600dp). */
++    private void setupOfisTabHome() {
++        View home = findViewById(R.id.ofistab_home);
++        if (home == null)
++            return;
++
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
++            home.setOnApplyWindowInsetsListener((v, windowInsets) -> {
++                Insets insets = windowInsets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
++                v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
++                return WindowInsets.CONSUMED;
++            });
++        }
++
++        findViewById(R.id.ofistab_new_document).setOnClickListener(v -> writerFAB.performClick());
++        findViewById(R.id.ofistab_new_workbook).setOnClickListener(v -> calcFAB.performClick());
++        findViewById(R.id.ofistab_new_presentation).setOnClickListener(v -> impressFAB.performClick());
++        findViewById(R.id.ofistab_open).setOnClickListener(v -> openDocument());
++        findViewById(R.id.ofistab_options).setOnClickListener(
++                v -> startActivity(new Intent(getApplicationContext(), SettingsActivity.class)));
++    }
++
+     /** Initialize the FloatingActionButton. */
+     private void setupFloatingActionButton() {
+         editFAB = findViewById(R.id.editFAB);
+@@ -580,7 +603,7 @@ public class LibreOfficeUIActivity extends AppCompatActivity implements Settings
+     }
+ 
+     public boolean isViewModeList() {
+-        return prefs.getString(EXPLORER_VIEW_TYPE_KEY, GRID_VIEW).equals(LIST_VIEW);
++        return prefs.getString(EXPLORER_VIEW_TYPE_KEY, LIST_VIEW).equals(LIST_VIEW);
+     }
+ 
+     /** Change the view state (without updating the UI). */

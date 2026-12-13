@@ -24,7 +24,12 @@ memasang yang baru. Untuk kunci tetap, buat keystore dengan alias `ofistab`, lal
 | Fase 0: build Collabora di GitHub Actions | disiapkan, belum pernah dijalankan |
 | Nama OfisTab, id paket, ikon sendiri | disiapkan |
 | Tanpa izin INTERNET, antarmuka Inggris saja | disiapkan |
-| Ribbon dan halaman File gaya Office (Fase 1) | belum |
+| Beranda tablet (kartu New, daftar Recent, sidebar) | ditulis, belum pernah dikompilasi |
+| Bilah judul berwarna, Quick Access Toolbar, tombol File | ditulis, diperiksa di halaman uji |
+| Halaman File: Info, Save, Save As, Export PDF, Print | ditulis, diperiksa di halaman uji |
+| Tab ribbon tanpa Format dan Help | ditulis, belum dilihat di aplikasi |
+| Tab Design (Word), Mailings, Animations | belum |
+| Touch/Mouse Mode, kotak Search di bilah judul, Pinned/Downloads | belum |
 | Templat naskah dinas, TERBILANG, Rupiah, F4 (Fase 2) | belum |
 | Mail merge, KeyTips, Presenter View (Fase 3) | belum |
 

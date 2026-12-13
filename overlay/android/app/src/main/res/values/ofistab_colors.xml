@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ofistab_launcher_background">#223246</color>
+    <color name="ofistab_sidebar">#223246</color>
+    <color name="ofistab_sidebar_selected">#3A4D66</color>
+    <color name="ofistab_sidebar_text">#FFFFFF</color>
+    <color name="ofistab_sidebar_muted">#C9D3E0</color>
+    <color name="ofistab_home_background">#F4F6F8</color>
+    <color name="ofistab_card">#FFFFFF</color>
+    <color name="ofistab_card_border">#E3E6EA</color>
 </resources>

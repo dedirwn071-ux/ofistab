@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ofistab_home_background">#17191D</color>
+    <color name="ofistab_card">#22252B</color>
+    <color name="ofistab_card_border">#343943</color>
+</resources>

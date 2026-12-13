@@ -1,0 +1,134 @@
+diff --git a/browser/src/control/Control.BackstageView.ts b/browser/src/control/Control.BackstageView.ts
+index 1fc42687d..6bce45c68 100644
+--- a/browser/src/control/Control.BackstageView.ts
++++ b/browser/src/control/Control.BackstageView.ts
+@@ -54,6 +54,8 @@ class BackstageView extends window.L.Class {
+ 	private actionHandlers: Record<string, () => void> = {
+ 		open: () => this.executeOpen(),
+ 		save: () => this.executeSave(),
++		closedoc: () => window.app.dispatcher.dispatch('closeapp'),
++		exportpdf: () => this.dispatchExportAction('downloadas-pdf'),
+ 		saveas: () => this.executeSaveAs(),
+ 		print: () => this.executePrint(),
+ 		share: () => this.executeShare(),
+@@ -142,7 +144,7 @@ class BackstageView extends window.L.Class {
+ 			this.contentArea,
+ 		);
+ 
+-		this.renderHomeView();
++		this.renderStartView();
+ 		return container;
+ 	}
+ 
+@@ -160,7 +162,56 @@ class BackstageView extends window.L.Class {
+ 		return name.toLowerCase().endsWith('.pdf');
+ 	}
+ 
++	// OfisTab: only the entries the Android app can carry out. New and Open live on
++	// the app's own start screen, which "Home" returns to.
++	private getAndroidTabs(): BackstageTabConfig[] {
++		const action = (
++			id: NonNullable<BackstageTabConfig['actionType']>,
++			label: string,
++			icon: string,
++		): BackstageTabConfig => ({
++			id: id,
++			label: label,
++			type: 'action',
++			actionType: id,
++			icon: icon,
++			visible: true,
++		});
++		const view = (
++			id: NonNullable<BackstageTabConfig['viewType']>,
++			label: string,
++			icon: string,
++		): BackstageTabConfig => ({
++			id: id,
++			label: label,
++			type: 'view',
++			viewType: id,
++			icon: icon,
++			visible: true,
++		});
++
++		return [
++			action('closedoc', _('Home'), 'lc_home.svg'),
++			{ type: 'separator', id: 'sidebar-common-break', label: '' },
++			view('info', _('Info'), 'lc_printpreview.svg'),
++			{
++				...action('save', _('Save'), 'lc_save.svg'),
++				visible: this.isFeatureEnabled('save'),
++			},
++			view('export', _('Save As'), 'lc_saveacopy.svg'),
++			action('exportpdf', _('Export PDF'), 'lc_exportto.svg'),
++			action('print', _('Print'), 'lc_printlayout.svg'),
++		];
++	}
++
++	private renderStartView(): void {
++		if (window.ThisIsTheAndroidApp) this.renderInfoView();
++		else this.renderHomeView();
++	}
++
+ 	private getTabsConfig(): BackstageTabConfig[] {
++		if (window.ThisIsTheAndroidApp) return this.getAndroidTabs();
++
+ 		return [
+ 			{
+ 				id: 'home',
+@@ -1320,10 +1371,15 @@ class BackstageView extends window.L.Class {
+ 
+ 		if (exportOptions.downloadAs.length > 0) {
+ 			this.contentArea.appendChild(
+-				BackstageTemplates.sectionHeader(
+-					_('Export Document'),
+-					_('export your documents in different formats'),
+-				),
++				window.ThisIsTheAndroidApp
++					? BackstageTemplates.sectionHeader(
++							_('Save As'),
++							_('Save a copy in the format you choose'),
++						)
++					: BackstageTemplates.sectionHeader(
++							_('Export Document'),
++							_('export your documents in different formats'),
++						),
+ 			);
+ 
+ 			this.contentArea.appendChild(
+@@ -1736,7 +1792,7 @@ class BackstageView extends window.L.Class {
+ 		if (tab === 'new') {
+ 			this.renderNewView();
+ 		} else {
+-			this.renderHomeView();
++			this.renderStartView();
+ 		}
+ 
+ 		const activeTab =
+diff --git a/browser/src/control/backstage/Sidebar.tsx b/browser/src/control/backstage/Sidebar.tsx
+index d0f977f4d..576179ec8 100644
+--- a/browser/src/control/backstage/Sidebar.tsx
++++ b/browser/src/control/backstage/Sidebar.tsx
+@@ -72,7 +72,7 @@ namespace BackstageTemplates {
+   export function header(props: HeaderProps): HTMLElement {
+     return (
+       <div class="backstage-header">
+-        <span class="backstage-header-title">Collabora Office</span>
++        <span class="backstage-header-title">OfisTab</span>
+         {props.isStarterMode || !props.closeButtonEnabled
+           ? null
+           : closeButton(props.onClose)}
+diff --git a/browser/src/control/backstage/Types.ts b/browser/src/control/backstage/Types.ts
+index 5d59feb3e..009b5d709 100644
+--- a/browser/src/control/backstage/Types.ts
++++ b/browser/src/control/backstage/Types.ts
+@@ -25,6 +25,8 @@ interface BackstageTabConfig {
+ 	viewType?: 'home' | 'templates' | 'info' | 'export' | 'open';
+ 	actionType?:
+ 		| 'open'
++		| 'closedoc'
++		| 'exportpdf'
+ 		| 'save'
+ 		| 'saveas'
+ 		| 'print'
