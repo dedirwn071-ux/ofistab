@@ -17,6 +17,12 @@ Tanpa secret, tiap build memakai kunci sementara sehingga aplikasi lama harus di
 memasang yang baru. Untuk kunci tetap, buat keystore dengan alias `ofistab`, lalu isi secret
 `KEYSTORE_B64` (keystore dalam base64) dan `KEYSTORE_PASS`.
 
+## Templat naskah dinas
+
+Beranda → **Official Templates**. Susunannya umum, belum dicocokkan dengan Peraturan ANRI maupun
+tata naskah dinas instansi; periksa sebelum surat dikirim. Kop dan penandatangan bisa disimpan,
+logo belum ada.
+
 ## Status terhadap PRD
 
 | Item | Status |
@@ -31,7 +37,9 @@ memasang yang baru. Untuk kunci tetap, buat keystore dengan alias `ofistab`, lal
 | Tab ribbon tanpa Format dan Help | masuk APK, belum dilihat di perangkat |
 | Tab Design (Word), Mailings, Animations | belum |
 | Touch/Mouse Mode, kotak Search di bilah judul, Pinned/Downloads | belum |
-| Templat naskah dinas, TERBILANG, Rupiah, F4 (Fase 2) | belum |
+| Templat naskah dinas (9 jenis) dengan formulir isian | dokumen dibuka di Word, formulir diuji di browser; kode Android belum dikompilasi |
+| Ukuran kertas F4 di Layout > Size | ditulis, belum dilihat di aplikasi |
+| TERBILANG, format Rupiah dan lokal id-ID, impor font (Fase 2) | belum |
 | Mail merge, KeyTips, Presenter View (Fase 3) | belum |
 
 ## Lisensi

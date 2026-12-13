@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Official Templates</title>
+<style>
+	* { box-sizing: border-box; }
+	body { margin: 0; height: 100vh; display: flex; overflow: hidden; background: #f5f6f8;
+		color: #1b1b1b; font: 14px/1.4 sans-serif; }
+	button, input, select, textarea { font: inherit; }
+	nav { width: 150px; flex: none; background: #2a5caa; color: #fff; padding: 16px 10px; }
+	nav button { display: block; width: 100%; border: 0; background: none; color: inherit; text-align: left;
+		padding: 10px 12px; border-radius: 4px; cursor: pointer; }
+	nav button:hover { background: rgba(255, 255, 255, .12); }
+	nav .current { background: #1e4584; font-weight: 600; }
+	aside { width: 220px; flex: none; background: #fff; border-right: 1px solid #ddd; overflow: auto;
+		padding: 18px 12px; display: flex; flex-direction: column; }
+	aside h2 { font-size: 16px; margin: 0 8px 12px; }
+	#types button { display: block; width: 100%; border: 0; background: none; text-align: left;
+		padding: 9px 10px; border-radius: 6px; cursor: pointer; }
+	#types button:hover { background: #f0f3f8; }
+	#types button.current { background: #e8f0fa; font-weight: 600; }
+	aside small { margin: auto 8px 0; padding-top: 16px; color: #666; }
+	main { flex: 1; min-width: 0; overflow: auto; padding: 22px 24px; }
+	main h1 { font-size: 20px; margin: 0 0 4px; }
+	main > p { margin: 0 0 16px; color: #666; }
+	form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; }
+	label { display: block; font-size: 12px; font-weight: 600; color: #444; }
+	label.wide { grid-column: 1 / -1; }
+	label > * { display: block; width: 100%; margin-top: 4px; padding: 7px 9px; font-size: 14px;
+		font-weight: normal; border: 1px solid #c8ccd2; border-radius: 4px; background: #fff; }
+	textarea { resize: vertical; }
+	.actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; padding: 6px 0 24px; }
+	.actions button { padding: 11px 18px; border-radius: 6px; border: 1px solid #c8ccd2; background: #fff;
+		cursor: pointer; }
+	.actions .primary { background: #2a5caa; border-color: #2a5caa; color: #fff; font-weight: 600; }
+	#status { grid-column: 1 / -1; min-height: 20px; color: #2a5caa; }
+	section { width: 34%; max-width: 480px; flex: none; overflow: auto; padding: 22px 20px; }
+	section h3 { font-size: 12px; margin: 0 0 8px; }
+	#paper { background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .18); overflow: hidden; }
+	#page { font-family: Arial, 'Liberation Sans', sans-serif; font-size: 12pt; line-height: 1.15;
+		transform-origin: top left; }
+	#page p { white-space: pre-wrap; }
+	#page table.pairs { border-collapse: collapse; margin-bottom: 6pt; }
+	#page table.pairs td { vertical-align: top; padding: 0 4pt 0 0; }
+	#page td.k { width: 95pt; }
+	#page .sign { display: flex; }
+	#page .sign > div { width: 50%; }
+	#page mark { background: #fff2b3; }
+	section small { display: block; margin-top: 8px; color: #666; }
+</style>
+</head>
+<body>
+<nav>
+	<button type="button" id="back">&#8249; Back</button>
+	<button type="button" class="current">Official Templates</button>
+</nav>
+<aside>
+	<h2>Document type</h2>
+	<div id="types"></div>
+	<small>Generic layout. Check it against your office's correspondence rules before sending.</small>
+</aside>
+<main>
+	<h1 id="name"></h1>
+	<p>Fill in the form; the preview updates as you type.</p>
+	<form id="form" autocomplete="off"></form>
+</main>
+<section>
+	<h3>Preview</h3>
+	<div id="paper"><div id="page"></div></div>
+	<small>Yellow = filled in from the form. Empty fields stay as [placeholders].</small>
+</section>
+<script src="templates.js"></script>
+<script>
+'use strict';
+(function () {
+	const lib = window.OfisTabTemplates;
+	const SHARED = ['institution', 'unit', 'address', 'place', 'position', 'signer', 'nip'];
+	const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+	const DOTX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.template';
+	const $ = (id) => document.getElementById(id);
+	const entries = {};
+	let template = lib.TEMPLATES[0];
+	let paperName = 'F4';
+
+	function load() {
+		try {
+			const saved = JSON.parse(localStorage.getItem('ofistab.defaults')) || {};
+			Object.assign(entries, saved.entries);
+			paperName = saved.paper in lib.PAPER ? saved.paper : paperName;
+		} catch (e) {
+			// No saved defaults.
+		}
+	}
+
+	/** Entries are kept per template, except the letterhead and signer. */
+	function key(id) {
+		return SHARED.includes(id) ? id : template.id + '.' + id;
+	}
+
+	function values() {
+		const out = {};
+		for (const f of template.fields)
+			out[f.id] = entries[key(f.id)] || '';
+		return out;
+	}
+
+	function refresh() {
+		const paper = lib.PAPER[paperName];
+		const page = $('page');
+		const points = (twips) => twips / 20;
+		page.innerHTML = lib.preview(template, values());
+		page.style.width = points(paper.width) + 'pt';
+		page.style.minHeight = points(paper.height) + 'pt';
+		page.style.padding = '56.7pt 56.7pt 70.85pt 85.05pt';
+		page.style.transform = 'none';
+		const scale = $('paper').clientWidth / page.offsetWidth;
+		page.style.transform = 'scale(' + scale + ')';
+		$('paper').style.height = page.offsetHeight * scale + 'px';
+	}
+
+	function control(labelText, element, wide) {
+		const label = document.createElement('label');
+		label.textContent = labelText;
+		label.appendChild(element);
+		if (wide)
+			label.className = 'wide';
+		return label;
+	}
+
+	function show(next) {
+		template = next;
+		$('name').textContent = template.name;
+		for (const button of $('types').children)
+			button.classList.toggle('current', button.dataset.id === template.id);
+
+		const form = $('form');
+		form.textContent = '';
+
+		const paper = document.createElement('select');
+		for (const name in lib.PAPER)
+			paper.add(new Option(lib.PAPER[name].label, name, false, name === paperName));
+		paper.onchange = () => {
+			paperName = paper.value;
+			refresh();
+		};
+		form.appendChild(control('Paper size', paper, true));
+
+		for (const f of template.fields) {
+			const input = document.createElement(f.type === 'lines' ? 'textarea' : 'input');
+			if (f.type === 'lines')
+				input.rows = 3;
+			else
+				input.type = f.type;
+			input.name = f.id;
+			input.placeholder = f.placeholder;
+			input.value = entries[key(f.id)] || '';
+			input.oninput = () => {
+				entries[key(f.id)] = input.value;
+				refresh();
+			};
+			form.appendChild(control(f.label, input, f.type === 'lines' || f.id === 'address' || f.id === 'subject'));
+		}
+
+		const actions = document.createElement('div');
+		actions.className = 'actions';
+		const add = (text, className, action) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.textContent = text;
+			button.className = className;
+			button.onclick = action;
+			actions.appendChild(button);
+		};
+		add('Create document', 'primary', () => write(false));
+		add('Save blank template (.dotx)', '', () => write(true));
+		add('Keep letterhead and signer', '', keep);
+		form.appendChild(actions);
+
+		const status = document.createElement('div');
+		status.id = 'status';
+		form.appendChild(status);
+		refresh();
+	}
+
+	function keep() {
+		const saved = {};
+		for (const id of SHARED)
+			saved[id] = entries[id] || '';
+		localStorage.setItem('ofistab.defaults', JSON.stringify({ entries: saved, paper: paperName }));
+		$('status').textContent = 'Saved. These are filled in next time.';
+	}
+
+	function base64(bytes) {
+		let binary = '';
+		for (let i = 0; i < bytes.length; i += 0x8000)
+			binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+		return btoa(binary);
+	}
+
+	/** Hands the file to the app, which asks where to save it. */
+	function write(blank) {
+		const bytes = lib.docx(template, blank ? {} : values(), paperName, blank);
+		const title = template.name.replace(/^.*\((.*)\)$/, '$1');
+		const subject = blank ? '' : (values().subject || '').replace(/[\\/:*?"<>|\s]+/g, ' ').trim().slice(0, 60);
+		const fileName = title + (subject ? ' - ' + subject : '') + (blank ? '.dotx' : '.docx');
+		window.OfisTabBridge.save(fileName, blank ? DOTX : DOCX, base64(bytes), !blank);
+	}
+
+	/** Called by the app after it saved a file that it does not open. */
+	window.ofisTabSaved = (message) => {
+		$('status').textContent = message;
+	};
+
+	load();
+	for (const t of lib.TEMPLATES) {
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.dataset.id = t.id;
+		button.textContent = t.name;
+		button.onclick = () => show(t);
+		$('types').appendChild(button);
+	}
+	$('back').onclick = () => window.OfisTabBridge.close();
+	window.onresize = refresh;
+	show(template);
+})();
+</script>
+</body>
+</html>

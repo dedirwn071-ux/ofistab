@@ -1,0 +1,24 @@
+diff --git a/browser/src/control/jsdialog/Definitions.Menu.ts b/browser/src/control/jsdialog/Definitions.Menu.ts
+index e38dd7899..43b6415ed 100644
+--- a/browser/src/control/jsdialog/Definitions.Menu.ts
++++ b/browser/src/control/jsdialog/Definitions.Menu.ts
+@@ -1533,13 +1533,18 @@ const pageSizes = [
+ 	{ id: 'A6', text: _('A6'), paper: Paper.PAPER_A6 },
+ 	{ id: 'A5', text: _('A5'), paper: Paper.PAPER_A5 },
+ 	{ id: 'A4', text: _('A4'), paper: Paper.PAPER_A4 },
++	// 8.5 x 13 in, sold in Indonesia as F4 (LibreOffice calls it Long Bond)
++	{
++		id: 'LongBond',
++		text: _('F4 (215 × 330 mm)'),
++		paper: Paper.PAPER_FANFOLD_LEGAL_DE,
++	},
+ 	{ id: 'A3', text: _('A3'), paper: Paper.PAPER_A3 },
+ 	{ id: 'B6ISO', text: _('B6 (ISO)'), paper: Paper.PAPER_B6_ISO },
+ 	{ id: 'B5ISO', text: _('B5 (ISO)'), paper: Paper.PAPER_B5_ISO },
+ 	{ id: 'B4ISO', text: _('B4 (ISO)'), paper: Paper.PAPER_B4_ISO },
+ 	{ id: 'Letter', text: _('Letter'), paper: Paper.PAPER_LETTER },
+ 	{ id: 'Legal', text: _('Legal'), paper: Paper.PAPER_LEGAL },
+-	{ id: 'LongBond', text: _('Long Bond'), paper: Paper.PAPER_FANFOLD_LEGAL_DE },
+ 	{ id: 'Tabloid', text: _('Tabloid'), paper: Paper.PAPER_TABLOID },
+ 	{ id: 'B6JIS', text: _('B6 (JIS)'), paper: Paper.PAPER_B6_JIS },
+ 	{ id: 'B5JIS', text: _('B5 (JIS)'), paper: Paper.PAPER_B5_JIS },

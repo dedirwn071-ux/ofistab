@@ -1,0 +1,41 @@
+diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
+index 9e197c475..036dad5d6 100644
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -30,6 +30,14 @@
+             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+             android:screenOrientation="sensorLandscape"/>
+ 
++        <!-- OfisTab official letter templates -->
++        <activity
++            android:name=".TemplatesActivity"
++            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|uiMode"
++            android:exported="false"
++            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
++            android:windowSoftInputMode="adjustResize" />
++
+         <!-- Document Browser Activity -->
+         <activity
+             android:name=".ui.LibreOfficeUIActivity"
+diff --git a/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java b/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java
+index 4a8436895..34cbeaa9e 100644
+--- a/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java
++++ b/android/app/src/main/java/org/libreoffice/androidapp/ui/LibreOfficeUIActivity.java
+@@ -64,6 +64,7 @@ import org.libreoffice.androidapp.AboutDialogFragment;
+ import org.libreoffice.androidapp.R;
+ import org.libreoffice.androidapp.SettingsActivity;
+ import org.libreoffice.androidapp.SettingsListenerModel;
++import org.libreoffice.androidapp.TemplatesActivity;
+ import org.libreoffice.androidlib.LOActivity;
+ 
+ import java.io.File;
+@@ -430,6 +431,9 @@ public class LibreOfficeUIActivity extends AppCompatActivity implements Settings
+         findViewById(R.id.ofistab_new_workbook).setOnClickListener(v -> calcFAB.performClick());
+         findViewById(R.id.ofistab_new_presentation).setOnClickListener(v -> impressFAB.performClick());
+         findViewById(R.id.ofistab_open).setOnClickListener(v -> openDocument());
++        // The created file comes back as a Uri, like one picked with Open.
++        findViewById(R.id.ofistab_templates).setOnClickListener(v -> startActivityForResult(
++                new Intent(this, TemplatesActivity.class), OPEN_FILE_REQUEST_CODE));
+         findViewById(R.id.ofistab_options).setOnClickListener(
+                 v -> startActivity(new Intent(getApplicationContext(), SettingsActivity.class)));
+     }

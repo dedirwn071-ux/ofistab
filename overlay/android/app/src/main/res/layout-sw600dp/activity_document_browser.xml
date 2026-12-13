@@ -63,6 +63,20 @@
                 android:textColor="@color/ofistab_sidebar_text"
                 android:textSize="14sp" />
             <TextView
+                android:id="@+id/ofistab_templates"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginBottom="4dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:gravity="center_vertical"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="Official Templates"
+                android:textColor="@color/ofistab_sidebar_text"
+                android:textSize="14sp" />
+            <TextView
                 android:id="@+id/ofistab_open"
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
