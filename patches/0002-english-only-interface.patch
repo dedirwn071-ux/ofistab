@@ -1,0 +1,28 @@
+diff --git a/android/app/build.gradle b/android/app/build.gradle
+index f70b7b550..913092605 100644
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -14,6 +14,10 @@ android {
+     }
+     buildToolsVersion "37.0.0"
+     ndkVersion "29.0.14206865"
++    // OfisTab: English interface only
++    androidResources {
++        localeFilters += ["en"]
++    }
+     buildFeatures {
+         resValues true
+         buildConfig true
+diff --git a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+index c5917f42a..a0db5425c 100644
+--- a/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
++++ b/android/lib/src/main/java/org/libreoffice/androidlib/LOActivity.java
+@@ -1391,7 +1391,7 @@ public class LOActivity extends AppCompatActivity {
+                 urlToLoad + "&closebutton=1";
+ 
+         // set the language
+-        String language = getResources().getConfiguration().locale.toLanguageTag();
++        String language = "en-US"; // OfisTab: English interface regardless of device language
+ 
+         Log.i(TAG, "Loading with language:  " + language);
+ 

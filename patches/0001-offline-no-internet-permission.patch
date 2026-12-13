@@ -1,0 +1,21 @@
+diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
+index cd67c35c5..9e197c475 100644
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,5 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:tools="http://schemas.android.com/tools"
+     android:installLocation="auto">
+     <!-- App requires OpenGL ES 2.0 -->
+     <uses-feature
+@@ -14,7 +15,8 @@
+ 
+     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+-    <uses-permission android:name="android.permission.INTERNET" />
++    <!-- OfisTab: offline only. Strip INTERNET even if a library manifest asks for it. -->
++    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+ 
+     <application
+         android:allowBackup="true"
