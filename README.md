@@ -8,7 +8,7 @@ untuk tablet Android arm64. Kode Collabora tidak disalin ke sini: workflow mengu
 
 Tab **Actions** → **Build OfisTab APK** → **Run workflow**. Hasilnya artefak `OfisTab-arm64`.
 
-Satu build memakan sekitar 2 sampai 2,5 jam. Kalau gagal karena waktu habis, jalankan lagi: hasil
+Satu build memakan sekitar 2 sampai 3 jam. Kalau gagal karena waktu habis, jalankan lagi: hasil
 kompilasi tersimpan di cache.
 
 ## Tanda tangan APK
@@ -37,8 +37,8 @@ logo belum ada.
 | Tab ribbon tanpa Format dan Help | masuk APK, belum dilihat di perangkat |
 | Tab Design (Word), Mailings, Animations | belum |
 | Touch/Mouse Mode, kotak Search di bilah judul, Pinned/Downloads | belum |
-| Templat naskah dinas (9 jenis) dengan formulir isian | dokumen dibuka di Word, formulir diuji di browser; kode Android belum dikompilasi |
-| Ukuran kertas F4 di Layout > Size | ditulis, belum dilihat di aplikasi |
+| Templat naskah dinas (9 jenis) dengan formulir isian | masuk APK; dokumen dibuka di Word, formulir diuji di browser, belum dilihat di perangkat |
+| Ukuran kertas F4 di Layout > Size | masuk APK, belum dilihat di perangkat |
 | TERBILANG, format Rupiah dan lokal id-ID, impor font (Fase 2) | belum |
 | Mail merge, KeyTips, Presenter View (Fase 3) | belum |
 
