@@ -8,8 +8,8 @@ untuk tablet Android arm64. Kode Collabora tidak disalin ke sini: workflow mengu
 
 Tab **Actions** → **Build OfisTab APK** → **Run workflow**. Hasilnya artefak `OfisTab-arm64`.
 
-Build pertama bisa berjam-jam. Kalau gagal karena waktu habis, jalankan lagi: hasil kompilasi
-tersimpan di cache.
+Satu build memakan sekitar 2 sampai 2,5 jam. Kalau gagal karena waktu habis, jalankan lagi: hasil
+kompilasi tersimpan di cache.
 
 ## Tanda tangan APK
 
@@ -21,13 +21,14 @@ memasang yang baru. Untuk kunci tetap, buat keystore dengan alias `ofistab`, lal
 
 | Item | Status |
 |---|---|
-| Fase 0: build Collabora di GitHub Actions | disiapkan, belum pernah dijalankan |
-| Nama OfisTab, id paket, ikon sendiri | disiapkan |
-| Tanpa izin INTERNET, antarmuka Inggris saja | disiapkan |
-| Beranda tablet (kartu New, daftar Recent, sidebar) | ditulis, belum pernah dikompilasi |
-| Bilah judul berwarna, Quick Access Toolbar, tombol File | ditulis, diperiksa di halaman uji |
-| Halaman File: Info, Save, Save As, Export PDF, Print | ditulis, diperiksa di halaman uji |
-| Tab ribbon tanpa Format dan Help | ditulis, belum dilihat di aplikasi |
+| Fase 0: build di GitHub Actions | APK terbangun, belum diuji di tablet |
+| Nama OfisTab, id paket, ikon sendiri | masuk APK, belum dilihat di perangkat |
+| Tanpa izin INTERNET | diperiksa pada APK |
+| Antarmuka Inggris saja | masuk APK, belum dilihat di perangkat |
+| Beranda tablet (kartu New, daftar Recent, sidebar) | terkompilasi, belum dilihat di perangkat |
+| Bilah judul berwarna, Quick Access Toolbar, tombol File | diperiksa di halaman uji, belum di perangkat |
+| Halaman File: Info, Save, Save As, Export PDF, Print | diperiksa di halaman uji, belum di perangkat |
+| Tab ribbon tanpa Format dan Help | masuk APK, belum dilihat di perangkat |
 | Tab Design (Word), Mailings, Animations | belum |
 | Touch/Mouse Mode, kotak Search di bilah judul, Pinned/Downloads | belum |
 | Templat naskah dinas, TERBILANG, Rupiah, F4 (Fase 2) | belum |

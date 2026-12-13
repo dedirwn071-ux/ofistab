@@ -23,6 +23,9 @@ env:
   CCACHE_DIR: ${{ github.workspace }}/.ccache
   CCACHE_MAXSIZE: 5G
   CCACHE_COMPRESS: "1"
+  # The NDK is installed again on every run, so its compiler has a new mtime;
+  # compare it by content or the restored cache never matches.
+  CCACHE_COMPILERCHECK: content
 
 jobs:
   build:
@@ -142,6 +145,10 @@ jobs:
           name: OfisTab-arm64
           path: out/OfisTab-arm64.apk
           if-no-files-found: error
+
+      - name: Show compiler cache statistics
+        if: always()
+        run: ccache --show-stats || true
 
       - name: Save compiler cache
         if: always() && env.UPSTREAM_TAG != ''
